@@ -209,6 +209,20 @@ html[data-theme="dark"]:has(.memo) { --gl-nav-bg: #000000; --gl-nav-menu-bg: #00
 
 .memo .ref { display: grid; grid-template-columns: 4ch minmax(0, 1fr); }
 
+/* ---- Replication notes */
+.memo .toy-fig { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); column-gap: 2ch; }
+.memo .toy-fig .toy-cell { min-width: 0; }
+.memo .toy-fig .toy-cap { display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.memo .toy-fig .toy-cap.dim { color: var(--muted); }
+.memo .toy-fig canvas { display: block; width: 100%; aspect-ratio: 1; border: 1px solid var(--faint); }
+.memo svg .pt-ode { fill: var(--faint); stroke: var(--muted); stroke-width: 1; }
+.memo svg .pt-ring { fill: var(--paper); stroke: var(--ink); stroke-width: 2; }
+.memo svg .pt-ring.soft { stroke: var(--muted); }
+.memo svg .bar-ink { fill: var(--ink); }
+.memo svg .bar-faint { fill: var(--faint); stroke: var(--muted); }
+.memo svg .err { fill: none; stroke: var(--ink); stroke-width: 1.2; }
+.memo svg .seed { fill: var(--ink); stroke: var(--paper); stroke-width: 1.5; }
+
 @media (prefers-reduced-motion: reduce) {
   .memo .cta:hover .arr,
   .memo .cta:focus-visible .arr { animation: none; }
@@ -229,6 +243,7 @@ html[data-theme="dark"]:has(.memo) { --gl-nav-bg: #000000; --gl-nav-menu-bg: #00
   .memo .tx .dt { display: none; }
   .memo .tx .dt-m { display: block; color: var(--muted); }
   .memo .circle-fig { column-gap: 1ch; }
+  .memo .toy-fig { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 0.5em; }
   .memo .trio > span { font-size: 11px; }
   .memo .portrait-fig { float: none; width: 150px; margin: 0 0 1em; }
   .memo .kv { grid-template-columns: minmax(0, 1fr); }

@@ -17,9 +17,19 @@ export function polyline(points: readonly (readonly [number, number])[], x: Scal
 
 const tick = (value: number) => (Number.isInteger(value) ? String(value) : value.toFixed(1));
 
-type AxesProps = { width: number; height: number; x: Scale; y: Scale; xLabel: string; yLabel: string };
+type AxesProps = {
+  width: number;
+  height: number;
+  x: Scale;
+  y: Scale;
+  xLabel: string;
+  yLabel: string;
+  /** Tick text; the default prints whole numbers, or one decimal. */
+  xFormat?: (value: number) => string;
+  yFormat?: (value: number) => string;
+};
 
-export function Axes({ width, height, x, y, xLabel, yLabel }: AxesProps) {
+export function Axes({ width, height, x, y, xLabel, yLabel, xFormat = tick, yFormat = tick }: AxesProps) {
   const bottom = height - MARGIN.bottom;
   return (
     <g>
@@ -28,7 +38,7 @@ export function Axes({ width, height, x, y, xLabel, yLabel }: AxesProps) {
         <g key={`x${t}`}>
           <path className="axis" d={`M${x(t).toFixed(1)} ${bottom}v4`} />
           <text x={x(t)} y={bottom + 15} textAnchor="middle">
-            {tick(t)}
+            {xFormat(t)}
           </text>
         </g>
       ))}
@@ -36,7 +46,7 @@ export function Axes({ width, height, x, y, xLabel, yLabel }: AxesProps) {
         <g key={`y${t}`}>
           <path className="axis" d={`M${MARGIN.left - 4} ${y(t).toFixed(1)}h4`} />
           <text x={MARGIN.left - 7} y={y(t) + 3.5} textAnchor="end">
-            {tick(t)}
+            {yFormat(t)}
           </text>
         </g>
       ))}
